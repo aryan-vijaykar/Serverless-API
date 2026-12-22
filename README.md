@@ -109,7 +109,7 @@ CI and CD stand for continuous integration and continuous delivery/ deployment. 
 
 2. **Github Actions:** Github Actions is a feature of Github that Automates the building, testing and deployment of your application code. When a developer raises a Pull Request, a Github Actions workflow can be triggered to run a series of tests before merging the latest code to the main repository. In the above pipeline, after merging the latest code, another Github Actions Workflow can be triggered to build or package the latest code and deploy to Lambda using **AWS CLI** commands.
 
-A **dedicated IAM user** with relevant permissions can be created for Github Actions for deployment. **Access keys** and **secret keys** can be passed through Github Actions Secrets in the workflow configuration.
+GitHub Actions authenticates to AWS with OpenID Connect (OIDC) instead of long-lived access keys. This repository's `.github/workflows/terraform-plan.yml` workflow requests a short-lived token from GitHub (via `permissions: id-token: write` and `contents: read`) and uses `aws-actions/configure-aws-credentials@v4` to exchange it for temporary AWS credentials by assuming an IAM role whose ARN is stored in the `AWS_ROLE_ARN` GitHub Actions secret (`role-to-assume: ${{ secrets.AWS_ROLE_ARN }}`), so no AWS access keys are stored in GitHub. The IAM role's trust policy should be scoped to this repository, and to the relevant branch or environment where applicable.
 
 # Serverless-api
 
