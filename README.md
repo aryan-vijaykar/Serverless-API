@@ -126,7 +126,7 @@ npm start
 npm test
 ```
 
-## Endpoint URLs
+## User Endpoint URLs
 
 ```javascript
 // 1. Route to check if the server is healthy
@@ -159,7 +159,7 @@ PUT /v1/user/{userId}
   "username": "jane.doe@example.com",
   "password": "password",
   "first_name": "Jane",
-  "last_name": "Doe",  
+  "last_name": "Doe"  
 }
 ```
 
@@ -169,11 +169,11 @@ PUT /v1/user/{userId}
 {
   "password": "password",
   "first_name": "Jane",
-  "last_name": "Doe",  
+  "last_name": "Doe"  
 }
 ```
 
-## Endpoint URLs
+## Product Endpoint URLs
 
 ```javascript
 // 1. GET route to retrieve product details
@@ -183,9 +183,9 @@ POST /v1/product
 // 3. PUT route to update product details
 PUT /v1/product/{productId}
 // 4. PATCH route to update product details partially
-PUT /v1/product/{productId}
+PATCH /v1/product/{productId}
 // 5. DELETE route to delete product details
-PUT /v1/product/{productId}
+DELETE /v1/product/{productId}
 ```
 
 ### Sample JSON Response for GET
