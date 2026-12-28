@@ -1,0 +1,37 @@
+# Example values for the required variables declared in variables.tf.
+# Copy this file to terraform.tfvars and replace every value with your own:
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# terraform.tfvars is listed in .gitignore — never commit your real
+# terraform.tfvars, and never put secrets or AWS access keys in it.
+# CI authenticates to AWS with GitHub OIDC instead (see README).
+
+# AWS region for the VPC, Lambda, API Gateway, and Aurora resources.
+region = "ap-south-1"
+
+# Short name used as a prefix for resource names (VPC, security groups).
+aws_profile = "dev"
+
+# CIDR block for the VPC. Private subnets are carved from this with
+# cidrsubnet(var.cidr_block, 4, count.index + 1) in main.tf.
+cidr_block = "10.0.0.0/16"
+
+# Number of private subnets to create. Use at least 2 so the Aurora DB
+# subnet group spans more than one Availability Zone.
+private_subnets = 2
+
+# Declared in variables.tf, so Terraform requires a value even though
+# the Aurora cluster database_name is currently set in main.tf.
+database = "webapp"
+
+# Path to the built Lambda deployment zip (must contain index.js with
+# the index.handler entry point) relative to where Terraform runs.
+artifact_location = "./serverless-api.zip"
+
+# Custom domain for API Gateway. Must match an ACM certificate and a
+# Route 53 hosted zone in your account.
+domain = "api.example.com"
+
+# API Gateway stage name, for example "dev" or "prod".
+api_stage = "dev"
