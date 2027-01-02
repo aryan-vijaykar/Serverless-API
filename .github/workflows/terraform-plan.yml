@@ -1,16 +1,30 @@
+# OIDC-backed Terraform plan for pull requests that change Terraform.
+# Docs-only and app-only PRs skip this workflow (the credential-free
+# Terraform Validate workflow uses the same path filter), so an AWS role
+# is only assumed when the infrastructure actually changes. This workflow
+# never applies changes.
 name: Terraform Plan
 
 on:
   pull_request:
+    paths:
+      - "**/*.tf"
+      - ".github/workflows/terraform-plan.yml"
 
 permissions:
   id-token: write
   contents: read
 
+# A newer push to the same PR supersedes any plan still running for it.
+concurrency:
+  group: terraform-plan-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   terraform-plan:
     name: Terraform Plan
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,8 +38,10 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
+      # -input=false fails fast instead of waiting on a prompt that can
+      # never be answered in CI; -no-color keeps logs readable.
       - name: Terraform Init
-        run: terraform init
+        run: terraform init -input=false -no-color
 
       - name: Terraform Plan
-        run: terraform plan
+        run: terraform plan -input=false -no-color
